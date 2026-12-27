@@ -82,6 +82,9 @@ class Olama_Media_Ajax
 
     public function load_curriculum()
     {
+        if (class_exists('Olama_Users_Navigation') && !current_user_can('olama_media_videos')) {
+            wp_send_json_error(__('Unauthorized.', 'olama-media-library'), 403);
+        }
         $this->verify_nonce();
         $this->require_upload();
 
@@ -104,6 +107,9 @@ class Olama_Media_Ajax
 
     public function video_coverage()
     {
+        if (!current_user_can('manage_options') && !current_user_can('olama_media_coverage')) {
+            wp_send_json_error(__('Unauthorized.', 'olama-media-library'), 403);
+        }
         $this->verify_nonce();
         $this->require_manage();
         $semester_id = absint($_REQUEST['semester_id'] ?? 0);

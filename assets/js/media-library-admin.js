@@ -22,6 +22,10 @@ jQuery(function ($) {
         renderAllUploads();
     });
 
+    if (!$('#tab-library').length) {
+        const first = $('.olama-media-library-wrap .nav-tab').first().data('tab');
+        if (first) activateTab(first);
+    }
     $('.nav-tab').on('click', function (event) {
         event.preventDefault();
         const tab = $(this).data('tab');

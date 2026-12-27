@@ -5,6 +5,8 @@ if (!defined('ABSPATH')) {
 
 $drive = new Olama_Media_Drive();
 $refresh_token = $settings['refresh_token'] ?? '';
+$can_videos = current_user_can('manage_options') || current_user_can('olama_media_videos');
+$can_coverage = current_user_can('manage_options') || current_user_can('olama_media_coverage');
 $can_administer = current_user_can('manage_options') || current_user_can('olama_media_drive_settings');
 $drive_upload_enabled = Olama_Media_Feature_Flags::enabled(Olama_Media_Feature_Flags::DRIVE_UPLOAD);
 $drive_sync_enabled = Olama_Media_Feature_Flags::enabled(Olama_Media_Feature_Flags::DRIVE_SYNC);
@@ -22,11 +24,12 @@ $drive_connected = !empty($drive_auth_health['is_configured']) && !empty($drive_
     </header>
 
     <h2 class="nav-tab-wrapper">
-        <a href="#library" class="nav-tab nav-tab-active" data-tab="library"><span class="dashicons dashicons-video-alt3" aria-hidden="true"></span><?php esc_html_e('الفيديوهات', 'olama-media-library'); ?></a>
-        <?php if ($can_administer) : ?><a href="#coverage" class="nav-tab" data-tab="coverage"><span class="dashicons dashicons-chart-bar" aria-hidden="true"></span><?php esc_html_e('تغطية المنهج', 'olama-media-library'); ?></a><?php endif; ?>
+        <?php if ($can_videos) : ?><a href="#library" class="nav-tab nav-tab-active" data-tab="library"><span class="dashicons dashicons-video-alt3" aria-hidden="true"></span><?php esc_html_e('الفيديوهات', 'olama-media-library'); ?></a><?php endif; ?>
+        <?php if ($can_coverage) : ?><a href="#coverage" class="nav-tab" data-tab="coverage"><span class="dashicons dashicons-chart-bar" aria-hidden="true"></span><?php esc_html_e('تغطية المنهج', 'olama-media-library'); ?></a><?php endif; ?>
         <?php if ($can_administer) : ?><a href="#settings" class="nav-tab" data-tab="settings"><span class="dashicons dashicons-admin-generic" aria-hidden="true"></span><?php esc_html_e('إعدادات Drive', 'olama-media-library'); ?></a><?php endif; ?>
     </h2>
 
+    <?php if ($can_videos) : ?>
     <section id="tab-library" class="olama-media-tab active">
         <?php if (Olama_Media_Feature_Flags::phase_zero_active()) : ?>
             <div class="notice notice-warning inline">
@@ -153,7 +156,8 @@ $drive_connected = !empty($drive_auth_health['is_configured']) && !empty($drive_
 
     </section>
 
-    <?php if ($can_administer) : ?>
+    <?php endif; ?>
+    <?php if ($can_coverage) : ?>
     <section id="tab-coverage" class="olama-media-tab">
         <div class="olama-media-panel">
             <h2><?php esc_html_e('تقرير تغطية المنهج', 'olama-media-library'); ?></h2>
@@ -187,6 +191,8 @@ $drive_connected = !empty($drive_auth_health['is_configured']) && !empty($drive_
         </div>
     </section>
 
+    <?php endif; ?>
+    <?php if ($can_administer) : ?>
     <section id="tab-settings" class="olama-media-tab">
         <div class="olama-media-panel">
             <div class="olama-card-heading"><div><span class="olama-library-eyebrow">GOOGLE DRIVE</span><h2><?php esc_html_e('إعدادات الاتصال والرفع', 'olama-media-library'); ?></h2><p class="description"><?php esc_html_e('تحكّم في اتصال مكتبتك، وميزات المزامنة، وطريقة رفع الفيديوهات.', 'olama-media-library'); ?></p></div><span class="olama-settings-icon dashicons dashicons-cloud" aria-hidden="true"></span></div>
